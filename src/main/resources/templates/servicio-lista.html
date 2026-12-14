@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios Registrados | Registrolim</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f4f6f9;
+            color: #263238;
+        }
+
+        h1 {
+            color: #1f2937;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background-color: #1f2937;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .boton-actualizar {
+            padding: 8px 12px;
+            background: #15803d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .boton-pdf {
+            display: inline-block;
+            padding: 8px 12px;
+            background-color: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .mensaje {
+            padding: 12px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .error {
+            padding: 12px;
+            background: #fee2e2;
+            color: #991b1b;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Servicios Registrados</h1>
+
+<div style="margin-bottom: 20px;">
+
+    <a href="/"
+       style="display:inline-block; padding:10px 18px;
+       background:#17365d; color:white; text-decoration:none;
+       border-radius:6px; margin-right:8px;">
+        Volver al inicio
+    </a>
+
+    <button onclick="history.back()"
+            style="padding:10px 18px; background:#64748b;
+       color:white; border:none; border-radius:6px;
+       cursor:pointer;">
+        Atrás
+    </button>
+
+</div>
+
+<p th:if="${mensajeEstado}" class="mensaje"
+   th:text="${mensajeEstado}"></p>
+
+<p th:if="${errorEstado}" class="error"
+   th:text="${errorEstado}"></p>
+
+<div class="tabla-contenedor">
+
+    <table>
+
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>ID Equipo</th>
+            <th>Ingreso</th>
+            <th>Entrega</th>
+            <th>Tipo de Servicio</th>
+            <th>Estado actual</th>
+            <th>Actualizar estado</th>
+            <th>Informe PDF</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="servicio : ${servicios}">
+
+            <td th:text="${servicio.id}"></td>
+
+            <td th:text="${servicio.equipoId}"></td>
+
+            <td th:text="${servicio.fechaIngreso}"></td>
+
+            <td th:text="${servicio.fechaEntrega != null ? servicio.fechaEntrega : 'Pendiente'}"></td>
+
+            <td th:text="${servicio.tipoServicio}"></td>
+
+            <td th:text="${servicio.estado}"></td>
+
+            <td>
+                <form th:action="@{/servicios/actualizar-estado/{id}(id=${servicio.id})}"
+                      method="post">
+
+                    <select name="estado" required>
+
+                        <option value="INICIO"
+                                th:selected="${servicio.estado == 'INICIO'}">
+                            Inicio
+                        </option>
+
+                        <option value="REALIZADO"
+                                th:selected="${servicio.estado == 'REALIZADO'}">
+                            Realizado
+                        </option>
+
+                        <option value="SOLUCIONADO"
+                                th:selected="${servicio.estado == 'SOLUCIONADO'}">
+                            Solucionado
+                        </option>
+
+                        <option value="REVISADO"
+                                th:selected="${servicio.estado == 'REVISADO'}">
+                            Revisado
+                        </option>
+
+                        <option value="ENTREGADO"
+                                th:selected="${servicio.estado == 'ENTREGADO'}">
+                            Entregado
+                        </option>
+
+                    </select>
+
+                    <br>
+
+                    <button type="submit" class="boton-actualizar">
+                        Actualizar
+                    </button>
+
+                </form>
+            </td>
+
+            <td>
+                <a th:href="@{/servicios/informe/{id}(id=${servicio.id})}"
+                   class="boton-pdf"
+                   target="_blank">
+                    Imprimir PDF
+                </a>
+            </td>
+
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(servicios)}">
+            <td colspan="8">Todavía no hay servicios registrados.</td>
+        </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>

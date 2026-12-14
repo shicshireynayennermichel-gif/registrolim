@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RegistroLIM | Sistema de Gestión Técnica</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #17365d;
+            color: white;
+            padding: 25px 40px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        header p {
+            margin-bottom: 0;
+            color: #dbeafe;
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 25px;
+        }
+
+        .bienvenida {
+            margin-bottom: 30px;
+        }
+
+        .bienvenida h2 {
+            margin-bottom: 8px;
+        }
+
+        .estado-conexion {
+            display: inline-block;
+            padding: 8px 14px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .seccion-titulo {
+            margin: 30px 0 15px;
+            color: #17365d;
+        }
+
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            border-top: 5px solid #2563eb;
+        }
+
+        .tarjeta h3 {
+            margin-top: 0;
+            color: #17365d;
+            font-size: 21px;
+        }
+
+        .tarjeta p {
+            color: #64748b;
+            min-height: 45px;
+            line-height: 1.5;
+        }
+
+        .botones {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .boton {
+            display: block;
+            text-align: center;
+            padding: 11px;
+            border-radius: 6px;
+            background: #17365d;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .boton:hover {
+            background: #24558c;
+        }
+
+        .principal {
+            border-top-color: #16a34a;
+        }
+
+        .principal .boton {
+            background: #15803d;
+        }
+
+        .principal .boton:hover {
+            background: #166534;
+        }
+
+        .secundario {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .secundario:hover {
+            background: #cbd5e1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 22px;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+
+            .contenedor {
+                margin-top: 25px;
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>RegistroLIM</h1>
+    <p>Sistema de Gestión y Trazabilidad Técnica de Equipos</p>
+</header>
+
+<main class="contenedor">
+
+    <section class="bienvenida">
+
+        <h2>Panel principal</h2>
+
+        <p>
+            Bienvenido al sistema de registro, seguimiento
+            e historial técnico de equipos.
+        </p>
+
+        <span class="estado-conexion">
+            ● Sistema conectado
+        </span>
+
+    </section>
+
+    <h2 class="seccion-titulo">Gestión de servicios</h2>
+
+    <section class="tarjetas">
+
+        <article class="tarjeta principal">
+
+            <h3>Servicios técnicos</h3>
+
+            <p>
+                Registra trabajos técnicos, consulta servicios,
+                actualiza estados y genera informes.
+            </p>
+
+            <div class="botones">
+
+                <a href="/servicios/nuevo" class="boton">
+                    + Registrar servicio
+                </a>
+
+                <a href="/servicios/lista" class="boton secundario">
+                    Ver servicios registrados
+                </a>
+
+                <a href="/servicios/buscar" class="boton secundario">
+                    Buscar servicios
+                </a>
+
+            </div>
+
+        </article>
+
+        <article class="tarjeta">
+
+            <h3>Equipos</h3>
+
+            <p>
+                Administra los equipos, consulta sus fichas
+                técnicas y revisa su historial.
+            </p>
+
+            <div class="botones">
+
+                <a href="/equipos/nuevo" class="boton">
+                    + Registrar equipo
+                </a>
+
+                <a href="/equipos/lista" class="boton secundario">
+                    Ver equipos registrados
+                </a>
+
+            </div>
+
+        </article>
+
+        <article class="tarjeta">
+
+            <h3>Empresas</h3>
+
+            <p>
+                Registra las empresas y consulta
+                las empresas asociadas a los equipos.
+            </p>
+
+            <div class="botones">
+
+                <a href="/empresas/nuevo" class="boton">
+                    + Registrar empresa
+                </a>
+
+                <a href="/empresas/lista" class="boton secundario">
+                    Ver empresas registradas
+                </a>
+
+            </div>
+
+        </article>
+
+    </section>
+
+</main>
+
+<footer>
+    RegistroLIM © 2026 | Sistema de Gestión Técnica
+</footer>
+
+</body>
+</html>

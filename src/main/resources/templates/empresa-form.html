@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registrar Empresa | Registrolim</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+            color: #263238;
+        }
+
+        .contenedor {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        h1 {
+            color: #17365d;
+        }
+
+        .navegacion {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .boton {
+            display: inline-block;
+            padding: 11px 18px;
+            background: #17365d;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .boton:hover {
+            background: #24558c;
+        }
+
+        .boton-atras {
+            background: #64748b;
+        }
+
+        .boton-atras:hover {
+            background: #475569;
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .guardar {
+            background: #15803d;
+            font-weight: bold;
+        }
+
+        .guardar:hover {
+            background: #166534;
+        }
+
+        .enlace-lista {
+            display: inline-block;
+            margin-top: 20px;
+            color: #17365d;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="navegacion">
+
+        <a href="/" class="boton">
+            Volver al inicio
+        </a>
+
+        <button type="button"
+                class="boton boton-atras"
+                onclick="history.back()">
+            Atrás
+        </button>
+
+    </div>
+
+    <h1>Registrar Empresa</h1>
+
+    <form th:action="@{/empresas/guardar}"
+          th:object="${empresa}"
+          method="post">
+
+        <div class="campo">
+            <label>Nombre Empresa:</label>
+            <input type="text"
+                   th:field="*{nombre}"
+                   placeholder="Ingrese el nombre de la empresa"
+                   required>
+        </div>
+
+        <div class="campo">
+            <label>Responsable:</label>
+            <input type="text"
+                   th:field="*{responsable}"
+                   placeholder="Nombre del responsable">
+        </div>
+
+        <div class="campo">
+            <label>Teléfono:</label>
+            <input type="text"
+                   th:field="*{telefono}"
+                   placeholder="Número de contacto">
+        </div>
+
+        <button type="submit" class="boton guardar">
+            Guardar Empresa
+        </button>
+
+    </form>
+
+    <a href="/empresas/lista" class="enlace-lista">
+        Ver empresas registradas
+    </a>
+
+</div>
+
+</body>
+</html>

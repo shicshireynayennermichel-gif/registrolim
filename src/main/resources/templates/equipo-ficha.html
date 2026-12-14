@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha Técnica | Registrolim</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+            color: #263238;
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .encabezado h1 { margin: 0; color: #17365d; }
+        .acciones {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .datos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .dato {
+            background: #f5f7fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .dato strong {
+            display: block;
+            color: #607080;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .dato span { font-size: 16px; font-weight: bold; }
+
+        .contador {
+            background: #e8f0fe;
+            color: #17365d;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .tabla-contenedor { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th { background: #17365d; color: white; }
+
+        tr:hover { background: #f5f7fa; }
+
+        .boton {
+            display: inline-block;
+            background: #17365d;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .boton:hover { background: #24558c; }
+
+        .boton-pdf {
+            display: inline-block;
+            background: #16804a;
+            color: white;
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+
+        input, select, textarea {
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .campo { margin-bottom: 15px; }
+
+        .campo label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .vacio {
+            background: #f5f7fa;
+            padding: 20px;
+            border-radius: 8px;
+            color: #607080;
+        }
+
+        .mensaje {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .exito { background: #dcfce7; color: #166534; }
+        .error { background: #fee2e2; color: #991b1b; }
+
+        @media (max-width: 600px) {
+            body { padding: 15px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="encabezado">
+
+        <h1>Ficha Técnica del Equipo</h1>
+
+        <div class="acciones">
+
+            <a href="/" class="boton">
+                Volver al inicio
+            </a>
+
+            <button type="button"
+                    class="boton"
+                    style="background:#64748b;"
+                    onclick="history.back()">
+                Atrás
+            </button>
+
+            <a th:href="@{/equipos/lista}" class="boton">
+                Volver a equipos
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="tarjeta">
+
+        <h2>Información del equipo</h2>
+
+        <div class="dato" th:if="${empresa != null}">
+            <strong>Empresa propietaria</strong>
+            <span th:text="${empresa.nombre}"></span>
+        </div>
+
+        <div class="datos">
+
+            <div class="dato">
+                <strong>ID del equipo</strong>
+                <span th:text="${equipo.id}"></span>
+            </div>
+
+            <div class="dato">
+                <strong>Tipo</strong>
+                <span th:text="${equipo.tipo}"></span>
+            </div>
+
+            <div class="dato">
+                <strong>Marca</strong>
+                <span th:text="${equipo.marca}"></span>
+            </div>
+
+            <div class="dato">
+                <strong>Modelo</strong>
+                <span th:text="${equipo.modelo}"></span>
+            </div>
+
+            <div class="dato">
+                <strong>Número de serie</strong>
+                <span th:text="${equipo.serie}"></span>
+            </div>
+
+            <div class="dato">
+                <strong>Estado actual</strong>
+                <span th:text="${equipo.estado}"></span>
+            </div>
+
+        </div>
+
+        <h2>Actualizar estado del equipo</h2>
+
+        <p th:if="${mensajeEstado}" class="mensaje exito"
+           th:text="${mensajeEstado}"></p>
+
+        <p th:if="${errorEstado}" class="mensaje error"
+           th:text="${errorEstado}"></p>
+
+        <form th:action="@{/equipos/actualizar-estado/{id}(id=${equipo.id})}"
+              method="post">
+
+            <div class="campo">
+                <label>Estado del equipo:</label>
+
+                <select name="estado" id="estadoEquipo" required>
+                    <option value="EN ALMACEN"
+                            th:selected="${equipo.estado == 'EN ALMACEN'}">
+                        EN ALMACÉN
+                    </option>
+
+                    <option value="ALQUILADO"
+                            th:selected="${equipo.estado == 'ALQUILADO'}">
+                        ALQUILADO
+                    </option>
+
+                    <option value="ACTIVO"
+                            th:selected="${equipo.estado == 'ACTIVO'}">
+                        ACTIVO
+                    </option>
+
+                    <option value="DE BAJA"
+                            th:selected="${equipo.estado == 'DE BAJA'}">
+                        DE BAJA
+                    </option>
+                </select>
+            </div>
+
+            <div id="datosBaja" style="display:none;">
+
+                <div class="campo">
+                    <label>Fecha de baja:</label>
+                    <input type="date" name="fechaBaja"
+                           id="fechaBaja"
+                           th:value="${equipo.fechaBaja}">
+                </div>
+
+                <div class="campo">
+                    <label>Motivo de baja:</label>
+                    <textarea name="motivoBaja" id="motivoBaja"
+                              rows="3"
+                              th:text="${equipo.motivoBaja}"></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="boton">
+                Actualizar estado
+            </button>
+
+        </form>
+
+        <div th:if="${equipo.fechaBaja != null}">
+            <h3>Antecedente de baja</h3>
+            <p><strong>Fecha:</strong>
+                <span th:text="${equipo.fechaBaja}"></span>
+            </p>
+            <p><strong>Motivo:</strong>
+                <span th:text="${equipo.motivoBaja}"></span>
+            </p>
+        </div>
+
+    </div>
+
+    <div class="tarjeta">
+
+        <div class="encabezado">
+            <h2>Historial de servicios técnicos</h2>
+
+            <a th:href="@{/servicios/nuevo(equipoId=${equipo.id})}"
+               class="boton">
+                + Registrar nuevo servicio
+            </a>
+
+            <span class="contador">
+                Servicios registrados:
+                <span th:text="${#lists.size(servicios)}"></span>
+            </span>
+        </div>
+
+        <div th:if="${#lists.isEmpty(servicios)}" class="vacio">
+            Este equipo todavía no tiene servicios técnicos registrados.
+        </div>
+
+        <div class="tabla-contenedor"
+             th:if="${!#lists.isEmpty(servicios)}">
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Fecha de ingreso</th>
+                    <th>Fecha de entrega</th>
+                    <th>Tipo de servicio</th>
+                    <th>Diagnóstico</th>
+                    <th>Solución</th>
+                    <th>Técnico</th>
+                    <th>Estado</th>
+                    <th>Informe</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="servicio : ${servicios}">
+
+                    <td th:text="${servicio.fechaIngreso}"></td>
+
+                    <td th:text="${servicio.fechaEntrega != null ?
+                        servicio.fechaEntrega : 'Pendiente'}"></td>
+
+                    <td th:text="${servicio.tipoServicio}"></td>
+
+                    <td th:text="${servicio.diagnostico ?: '-'}"></td>
+
+                    <td th:text="${servicio.solucion ?: '-'}"></td>
+
+                    <td th:text="${servicio.tecnico ?: '-'}"></td>
+
+                    <td th:text="${servicio.estado ?: '-'}"></td>
+
+                    <td>
+                        <a th:href="@{/servicios/informe/{id}(id=${servicio.id})}"
+                           class="boton-pdf">
+                            Imprimir PDF
+                        </a>
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const estado = document.getElementById("estadoEquipo");
+    const datosBaja = document.getElementById("datosBaja");
+    const fechaBaja = document.getElementById("fechaBaja");
+    const motivoBaja = document.getElementById("motivoBaja");
+
+    function mostrarDatosBaja() {
+        const esBaja = estado.value === "DE BAJA";
+
+        datosBaja.style.display = esBaja ? "block" : "none";
+        fechaBaja.required = esBaja;
+        motivoBaja.required = esBaja;
+    }
+
+    estado.addEventListener("change", mostrarDatosBaja);
+    mostrarDatosBaja();
+</script>
+
+</body>
+</html>

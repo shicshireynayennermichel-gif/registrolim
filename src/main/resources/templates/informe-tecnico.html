@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe Técnico - LAYMANP</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f3f5;
+            color: #222;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .documento {
+            max-width: 950px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px #00000018;
+        }
+
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #17365d;
+            padding-bottom: 18px;
+            margin-bottom: 25px;
+        }
+
+        .empresa {
+            color: #17365d;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .subtitulo {
+            color: #666;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        h2 {
+            color: #17365d;
+            font-size: 17px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+            margin-top: 28px;
+        }
+
+        .datos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .dato {
+            background: #f7f9fc;
+            padding: 12px;
+            border-radius: 5px;
+        }
+
+        .dato strong {
+            display: block;
+            color: #555;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .dato span {
+            font-size: 14px;
+        }
+
+        .resumen {
+            background: #eef3f9;
+            padding: 15px;
+            border-left: 4px solid #17365d;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 12px;
+        }
+
+        th {
+            background: #17365d;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+
+        td {
+            border: 1px solid #ddd;
+            padding: 9px;
+            vertical-align: top;
+        }
+
+        .sin-datos {
+            text-align: center;
+            color: #777;
+            padding: 20px;
+        }
+
+        .pie {
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 1px solid #ccc;
+            text-align: center;
+            color: #777;
+            font-size: 11px;
+        }
+
+        .acciones {
+            max-width: 950px;
+            margin: 20px auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .boton {
+            background: #17365d;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .documento {
+                box-shadow: none;
+                padding: 15px;
+                max-width: none;
+            }
+
+            .acciones {
+                display: none;
+            }
+
+            .resumen, .dato, th {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .datos {
+                grid-template-columns: 1fr;
+            }
+
+            .documento {
+                padding: 20px;
+            }
+
+            .encabezado {
+                display: block;
+            }
+
+            table {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="acciones">
+    <a th:href="@{/equipos/ficha/{id}(id=${equipo.id})}" class="boton">
+        Volver a ficha técnica
+    </a>
+
+    <button class="boton" onclick="window.print()">
+        Imprimir / Guardar PDF
+    </button>
+</div>
+
+<div class="documento">
+
+    <div class="encabezado">
+        <div>
+            <div class="empresa">LAYMANP COMPUTER SERVIS S.A.C.</div>
+            <div class="subtitulo">INFORME TÉCNICO DEL EQUIPO</div>
+        </div>
+
+        <div>
+            <strong>Fecha del informe:</strong>
+            <span th:text="${fechaInforme}"></span>
+        </div>
+    </div>
+
+    <h2>1. Datos generales del equipo</h2>
+
+    <div class="datos">
+
+        <div class="dato">
+            <strong>Empresa propietaria</strong>
+            <span th:text="${empresa != null ? empresa.nombre : 'No registrada'}"></span>
+        </div>
+
+        <div class="dato">
+            <strong>Tipo de equipo</strong>
+            <span th:text="${equipo.tipo ?: 'No registrado'}"></span>
+        </div>
+
+        <div class="dato">
+            <strong>Marca</strong>
+            <span th:text="${equipo.marca ?: 'No registrada'}"></span>
+        </div>
+
+        <div class="dato">
+            <strong>Modelo</strong>
+            <span th:text="${equipo.modelo ?: 'No registrado'}"></span>
+        </div>
+
+        <div class="dato">
+            <strong>Número de serie</strong>
+            <span th:text="${equipo.serie ?: 'No registrado'}"></span>
+        </div>
+
+        <div class="dato">
+            <strong>Estado del equipo</strong>
+            <span th:text="${equipo.estado ?: 'No registrado'}"></span>
+        </div>
+
+    </div>
+
+    <h2>2. Resumen del historial técnico</h2>
+
+    <div class="resumen">
+        <strong>Total de intervenciones registradas:</strong>
+        <span th:text="${totalServicios}"></span>
+    </div>
+
+    <h2>3. Detalle de intervenciones técnicas</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Fecha de ingreso</th>
+            <th>Tipo de servicio</th>
+            <th>Diagnóstico</th>
+            <th>Solución</th>
+            <th>Técnico</th>
+            <th>Estado</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="servicio : ${servicios}">
+            <td th:text="${servicio.fechaIngreso}"></td>
+            <td th:text="${servicio.tipoServicio}"></td>
+            <td th:text="${servicio.diagnostico ?: '-'}"></td>
+            <td th:text="${servicio.solucion ?: '-'}"></td>
+            <td th:text="${servicio.tecnico ?: '-'}"></td>
+            <td th:text="${servicio.estado ?: '-'}"></td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(servicios)}">
+            <td colspan="6" class="sin-datos">
+                Este equipo todavía no tiene servicios registrados.
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h2>4. Observaciones del equipo</h2>
+
+    <p th:text="${equipo.observaciones != null and !equipo.observaciones.isEmpty()
+        ? equipo.observaciones : 'No se registraron observaciones.'}">
+    </p>
+
+    <div class="pie">
+        Documento generado desde el sistema de registro y trazabilidad técnica de LAYMANP COMPUTER SERVIS S.A.C.
+    </div>
+
+</div>
+
+</body>
+</html>

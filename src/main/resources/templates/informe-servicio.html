@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe de Servicio Técnico | Registrolim</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f3f5;
+            padding: 25px;
+            color: #222;
+        }
+
+        .documento {
+            max-width: 850px;
+            margin: auto;
+            padding: 40px;
+            background: white;
+            box-shadow: 0 2px 12px #0002;
+        }
+
+        .encabezado {
+            border-bottom: 3px solid #17365d;
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            color: #17365d;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            color: #17365d;
+            font-size: 17px;
+            margin-top: 30px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        .dato {
+            padding: 12px;
+            background: #f7f9fc;
+            margin: 8px 0;
+        }
+
+        .dato strong {
+            display: block;
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .contenido {
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+
+        .acciones {
+            max-width: 930px;
+            margin: 15px auto;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button, .boton {
+            background: #17365d;
+            color: white;
+            border: 0;
+            padding: 11px 16px;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover, .boton:hover {
+            background: #24558c;
+        }
+
+        .secundario {
+            background: #64748b;
+        }
+
+        .imprimir {
+            background: #16804a;
+        }
+
+        .pie {
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            font-size: 11px;
+            color: #777;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .documento {
+                box-shadow: none;
+                max-width: none;
+                padding: 20px;
+            }
+
+            .acciones {
+                display: none;
+            }
+
+            .dato {
+                break-inside: avoid;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .documento {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="acciones">
+
+    <a href="/" class="boton">
+        Volver al inicio
+    </a>
+
+    <button type="button"
+            class="secundario"
+            onclick="history.back()">
+        Atrás
+    </button>
+
+    <a th:href="@{/servicios/lista}" class="boton">
+        Volver a servicios
+    </a>
+
+    <button type="button"
+            class="imprimir"
+            onclick="window.print()">
+        Imprimir / Guardar PDF
+    </button>
+
+</div>
+
+<div class="documento">
+
+    <div class="encabezado">
+        <h1>LAYMANP COMPUTER SERVIS S.A.C.</h1>
+
+        <p>INFORME DE SERVICIO TÉCNICO</p>
+
+        <strong>Fecha de emisión: </strong>
+        <span th:text="${fechaInforme}"></span>
+    </div>
+
+    <h2>1. Datos del equipo</h2>
+
+    <div class="dato">
+        <strong>Empresa propietaria</strong>
+        <span th:text="${empresa != null ? empresa.nombre : 'No registrada'}"></span>
+    </div>
+
+    <div class="dato">
+        <strong>Tipo de equipo</strong>
+        <span th:text="${equipo != null ? equipo.tipo : 'No registrado'}"></span>
+    </div>
+
+    <div class="dato">
+        <strong>Marca y modelo</strong>
+        <span th:text="${equipo != null ? equipo.marca + ' ' + equipo.modelo : 'No registrado'}"></span>
+    </div>
+
+    <div class="dato">
+        <strong>Número de serie</strong>
+        <span th:text="${equipo != null ? equipo.serie : 'No registrado'}"></span>
+    </div>
+
+    <h2>2. Información de la intervención</h2>
+
+    <div class="dato">
+        <strong>Número de servicio</strong>
+        <span th:text="${servicio.id}"></span>
+    </div>
+
+    <div class="dato">
+        <strong>Fecha de ingreso</strong>
+        <span th:text="${servicio.fechaIngreso}"></span>
+    </div>
+
+    <div class="dato">
+        <strong>Fecha de entrega</strong>
+        <span th:text="${servicio.fechaEntrega != null ? servicio.fechaEntrega : 'No registrada'}"></span>
+    </div>
+
+    <div class="dato">
+        <strong>Tipo de servicio</strong>
+        <span th:text="${servicio.tipoServicio}"></span>
+    </div>
+
+    <div class="dato">
+        <strong>Diagnóstico técnico</strong>
+        <div class="contenido"
+             th:text="${servicio.diagnostico ?: 'Sin diagnóstico registrado'}"></div>
+    </div>
+
+    <div class="dato">
+        <strong>Solución aplicada</strong>
+        <div class="contenido"
+             th:text="${servicio.solucion ?: 'Sin solución registrada'}"></div>
+    </div>
+
+    <div class="dato">
+        <strong>Técnico responsable</strong>
+        <span th:text="${servicio.tecnico ?: 'No registrado'}"></span>
+    </div>
+
+    <div class="dato">
+        <strong>Estado del servicio</strong>
+        <span th:text="${servicio.estado ?: 'No registrado'}"></span>
+    </div>
+
+    <div class="pie">
+        Informe generado por el sistema de trazabilidad técnica de
+        LAYMANP COMPUTER SERVIS S.A.C.
+    </div>
+
+</div>
+
+</body>
+</html>

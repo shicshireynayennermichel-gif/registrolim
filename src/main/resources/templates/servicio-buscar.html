@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar Historial Técnico | Registrolim</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+            color: #263238;
+        }
+
+        .contenedor {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        h1 {
+            color: #17365d;
+        }
+
+        .acciones {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .boton {
+            display: inline-block;
+            background: #17365d;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .boton:hover {
+            background: #24558c;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .busqueda {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        input {
+            padding: 11px;
+            width: 350px;
+            max-width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .mensaje {
+            margin-top: 20px;
+            padding: 14px;
+            background: #f1f5f9;
+            border-radius: 6px;
+            color: #475569;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            min-width: 1100px;
+        }
+
+        th, td {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #17365d;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5f7fa;
+        }
+
+        .boton-secundario {
+            display: inline-block;
+            background: #16804a;
+            color: white;
+            padding: 8px 11px;
+            text-decoration: none;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+
+        .boton-ficha {
+            display: inline-block;
+            background: #475569;
+            color: white;
+            padding: 8px 11px;
+            text-decoration: none;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="encabezado">
+        <h1>Buscar Historial Técnico</h1>
+
+        <div class="acciones">
+            <a href="/" class="boton">Volver al inicio</a>
+
+            <button type="button"
+                    class="boton"
+                    style="background:#64748b;"
+                    onclick="history.back()">
+                Atrás
+            </button>
+        </div>
+    </div>
+
+    <div class="tarjeta">
+
+        <h2>Consulta de antecedentes</h2>
+
+        <p>
+            Busca antecedentes por número de serie, modelo,
+            palabra clave o tipo de servicio.
+        </p>
+
+        <form th:action="@{/servicios/buscar}"
+              method="get"
+              class="busqueda">
+
+            <input type="text"
+                   name="termino"
+                   th:value="${termino}"
+                   placeholder="Ej. PILOTO-2026-001 o pantalla"
+                   required>
+
+            <button type="submit" class="boton">
+                Buscar
+            </button>
+
+            <a th:href="@{/servicios/buscar}" class="boton"
+               style="background:#64748b;">
+                Limpiar
+            </a>
+
+        </form>
+
+        <p th:if="${#strings.isEmpty(termino)}"
+           class="mensaje">
+            Escribe una palabra clave o número de serie para consultar
+            el historial técnico.
+        </p>
+
+        <p th:if="${!#strings.isEmpty(termino) and #lists.isEmpty(resultados)}"
+           class="mensaje">
+            No se encontraron servicios relacionados con esa búsqueda.
+        </p>
+
+    </div>
+
+    <div class="tarjeta"
+         th:if="${!#lists.isEmpty(resultados)}">
+
+        <h2>Resultados encontrados</h2>
+
+        <div class="tabla-contenedor">
+
+            <table>
+                <thead>
+                <tr>
+                    <th>ID Servicio</th>
+                    <th>Equipo</th>
+                    <th>Número de serie</th>
+                    <th>Fecha</th>
+                    <th>Tipo de servicio</th>
+                    <th>Diagnóstico</th>
+                    <th>Solución</th>
+                    <th>Estado</th>
+                    <th>Ficha técnica</th>
+                    <th>Informe</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="servicio : ${resultados}">
+
+                    <td th:text="${servicio.id}"></td>
+
+                    <td th:text="${servicio.equipoMarca + ' ' + servicio.equipoModelo}"></td>
+
+                    <td th:text="${servicio.equipoSerie}"></td>
+
+                    <td th:text="${servicio.fechaIngreso}"></td>
+
+                    <td th:text="${servicio.tipoServicio}"></td>
+
+                    <td th:text="${servicio.diagnostico ?: '-'}"></td>
+
+                    <td th:text="${servicio.solucion ?: '-'}"></td>
+
+                    <td th:text="${servicio.estado ?: '-'}"></td>
+
+                    <td>
+                        <a th:href="@{/equipos/ficha/{id}(id=${servicio.equipoId})}"
+                           class="boton-ficha">
+                            Ver equipo
+                        </a>
+                    </td>
+
+                    <td>
+                        <a th:href="@{/servicios/informe/{id}(id=${servicio.id})}"
+                           class="boton-secundario"
+                           target="_blank">
+                            Imprimir PDF
+                        </a>
+                    </td>
+
+                </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

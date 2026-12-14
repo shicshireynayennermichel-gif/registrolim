@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registrar Equipo | Registrolim</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+            color: #263238;
+        }
+
+        .contenedor {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        h1 {
+            color: #17365d;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        button, .boton {
+            display: inline-block;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            background: #17365d;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover, .boton:hover {
+            background: #24558c;
+        }
+
+        .navegacion {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .boton-atras {
+            background: #64748b;
+        }
+
+        .boton-atras:hover {
+            background: #475569;
+        }
+
+        .boton-guardar {
+            background: #15803d;
+            font-weight: bold;
+        }
+
+        .boton-guardar:hover {
+            background: #166534;
+        }
+
+        .error {
+            color: #991b1b;
+            background: #fee2e2;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="navegacion">
+
+        <a href="/" class="boton">
+            Volver al inicio
+        </a>
+
+        <button type="button"
+                class="boton-atras"
+                onclick="history.back()">
+            Atrás
+        </button>
+
+    </div>
+
+    <h1>Registrar Equipo</h1>
+
+    <p th:if="${error}"
+       th:text="${error}"
+       class="error">
+    </p>
+
+    <form th:action="@{/equipos/guardar}"
+          th:object="${equipo}"
+          method="post">
+
+        <div class="campo">
+            <label>Empresa:</label>
+
+            <select th:field="*{empresaId}" required>
+                <option value="">-- Seleccione una empresa --</option>
+
+                <option th:each="empresa : ${empresas}"
+                        th:value="${empresa.id}"
+                        th:text="${empresa.nombre}">
+                </option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label>Tipo:</label>
+            <input type="text"
+                   th:field="*{tipo}"
+                   placeholder="PC, Laptop, Impresora"
+                   required>
+        </div>
+
+        <div class="campo">
+            <label>Marca:</label>
+            <input type="text" th:field="*{marca}">
+        </div>
+
+        <div class="campo">
+            <label>Modelo:</label>
+            <input type="text" th:field="*{modelo}">
+        </div>
+
+        <div class="campo">
+            <label>Número de Serie:</label>
+            <input type="text" th:field="*{serie}" required>
+        </div>
+
+        <div class="campo">
+            <label>Usuario Asignado:</label>
+            <input type="text" th:field="*{usuarioAsignado}">
+        </div>
+
+        <div class="campo">
+            <label>Área:</label>
+            <input type="text" th:field="*{area}">
+        </div>
+
+        <div class="campo">
+            <label>Estado del equipo:</label>
+
+            <select th:field="*{estado}"
+                    id="estadoEquipo"
+                    required>
+
+                <option value="">-- Seleccione estado --</option>
+                <option value="EN ALMACEN">EN ALMACÉN</option>
+                <option value="ALQUILADO">ALQUILADO</option>
+                <option value="ACTIVO">ACTIVO</option>
+                <option value="DE BAJA">DE BAJA</option>
+
+            </select>
+        </div>
+
+        <div id="datosBaja" style="display:none;">
+
+            <div class="campo">
+                <label>Fecha de baja:</label>
+                <input type="date"
+                       th:field="*{fechaBaja}"
+                       id="fechaBaja">
+            </div>
+
+            <div class="campo">
+                <label>Motivo de baja:</label>
+                <textarea th:field="*{motivoBaja}"
+                          id="motivoBaja"
+                          rows="4"
+                          placeholder="Indique el motivo de la baja">
+                </textarea>
+            </div>
+
+        </div>
+
+        <button type="submit" class="boton-guardar">
+            Guardar Equipo
+        </button>
+
+    </form>
+
+    <div style="margin-top:20px;">
+        <a href="/equipos/lista" style="color:#17365d;">
+            Ver equipos registrados
+        </a>
+    </div>
+
+</div>
+
+<script>
+    const estado = document.getElementById("estadoEquipo");
+    const datosBaja = document.getElementById("datosBaja");
+    const fechaBaja = document.getElementById("fechaBaja");
+    const motivoBaja = document.getElementById("motivoBaja");
+
+    function mostrarDatosBaja() {
+
+        const esBaja = estado.value === "DE BAJA";
+
+        datosBaja.style.display = esBaja ? "block" : "none";
+
+        fechaBaja.required = esBaja;
+        motivoBaja.required = esBaja;
+    }
+
+    estado.addEventListener("change", mostrarDatosBaja);
+
+    mostrarDatosBaja();
+</script>
+
+</body>
+</html>

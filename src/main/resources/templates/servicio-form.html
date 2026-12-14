@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Servicio | Registrolim</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+            color: #263238;
+        }
+
+        .contenedor {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+        }
+
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #17365d;
+        }
+
+        .acciones {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        button, .volver {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            background: #17365d;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover, .volver:hover {
+            background: #24558c;
+        }
+
+        .secundario {
+            background: #607080;
+        }
+
+        .guardar {
+            background: #16804a;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .contenedor {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="encabezado">
+        <h1>Registrar Servicio Técnico</h1>
+
+        <div class="acciones">
+            <a href="/" class="volver">
+                Inicio
+            </a>
+
+            <button type="button"
+                    class="secundario"
+                    onclick="history.back()">
+                Atrás
+            </button>
+        </div>
+    </div>
+
+    <form th:action="@{/servicios/guardar}"
+          th:object="${servicio}"
+          method="post">
+
+        <div class="campo">
+            <label>Seleccionar equipo:</label>
+
+            <select th:field="*{equipoId}" required>
+
+                <option value="">-- Seleccione un equipo --</option>
+
+                <option th:each="equipo : ${equipos}"
+                        th:value="${equipo.id}"
+                        th:text="${equipo.tipo + ' - ' + equipo.marca + ' ' + equipo.modelo + ' | Serie: ' + equipo.serie}">
+                </option>
+
+            </select>
+        </div>
+
+        <div class="campo">
+            <label>Estado del servicio:</label>
+
+            <select th:field="*{estado}" required>
+                <option value="INICIO">Inicio</option>
+                <option value="REALIZADO">Realizado</option>
+                <option value="SOLUCIONADO">Solucionado</option>
+                <option value="REVISADO">Revisado</option>
+                <option value="ENTREGADO">Entregado</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label>Fecha de entrega:</label>
+            <input type="date" th:field="*{fechaEntrega}">
+        </div>
+
+        <div class="campo">
+            <label>Tipo de servicio:</label>
+            <input type="text"
+                   th:field="*{tipoServicio}"
+                   placeholder="Ej. Mantenimiento preventivo"
+                   required>
+        </div>
+
+        <div class="campo">
+            <label>Diagnóstico:</label>
+            <textarea th:field="*{diagnostico}"
+                      rows="4"
+                      placeholder="Describe el problema encontrado..."></textarea>
+        </div>
+
+        <div class="campo">
+            <label>Solución:</label>
+            <textarea th:field="*{solucion}"
+                      rows="4"
+                      placeholder="Describe el trabajo realizado..."></textarea>
+        </div>
+
+        <div class="campo">
+            <label>Técnico:</label>
+            <input type="text"
+                   th:field="*{tecnico}"
+                   placeholder="Nombre del técnico">
+        </div>
+
+        <button type="submit" class="guardar">
+            Guardar Servicio
+        </button>
+
+        <a th:href="@{/servicios/lista}" class="volver secundario">
+            Ver servicios registrados
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Equipos Registrados | Registrolim</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+            color: #263238;
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #17365d;
+        }
+
+        .navegacion {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .boton {
+            display: inline-block;
+            padding: 11px 18px;
+            background: #17365d;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .boton:hover {
+            background: #24558c;
+        }
+
+        .boton-atras {
+            background: #64748b;
+        }
+
+        .boton-nuevo {
+            background: #15803d;
+            margin-bottom: 20px;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 13px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #17365d;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .boton-ficha {
+            display: inline-block;
+            padding: 8px 12px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .boton-ficha:hover {
+            background: #1d4ed8;
+        }
+
+        .vacio {
+            padding: 20px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="navegacion">
+
+        <a href="/" class="boton">
+            Volver al inicio
+        </a>
+
+        <button type="button"
+                class="boton boton-atras"
+                onclick="history.back()">
+            Atrás
+        </button>
+
+    </div>
+
+    <h1>Equipos Registrados</h1>
+
+    <a href="/equipos/nuevo" class="boton boton-nuevo">
+        + Registrar equipo
+    </a>
+
+    <div class="tabla-contenedor">
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Empresa ID</th>
+                <th>Tipo</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Serie</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="equipo : ${equipos}">
+
+                <td th:text="${equipo.id}"></td>
+
+                <td th:text="${equipo.empresaId}"></td>
+
+                <td th:text="${equipo.tipo}"></td>
+
+                <td th:text="${equipo.marca}"></td>
+
+                <td th:text="${equipo.modelo}"></td>
+
+                <td th:text="${equipo.serie}"></td>
+
+                <td th:text="${equipo.estado}"></td>
+
+                <td>
+                    <a th:href="@{/equipos/ficha/{id}(id=${equipo.id})}"
+                       class="boton-ficha">
+                        Ver ficha técnica
+                    </a>
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(equipos)}">
+                <td colspan="8" class="vacio">
+                    Todavía no hay equipos registrados.
+                </td>
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
